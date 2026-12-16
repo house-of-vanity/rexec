@@ -1,11 +1,10 @@
 [package]
 name = "rexec"
-version = "1.5.2"
-readme = "https://github.com/house-of-vanity/rexec#readme"
+version = "1.6.0"
+readme = "README.md"
 edition = "2021"
 description = "Parallel SSH executor"
 repository = "https://github.com/house-of-vanity/rexec"
-homepage = "https://github.com/house-of-vanity/rexec"
 license = "WTFPL"
 categories = ["command-line-utilities"]
 authors = ["AB <gh@hexor.ru>"]
@@ -18,11 +17,17 @@ rayon = "1.10"
 log = "0.4"
 env_logger = "0.11"
 whoami = "1"
-lazy-st = "1"
 regex = "1"
 clap = { version = "4.5", features = ["derive"] }
 colored = "3"
 itertools = "0.14"
-brace-expand = "0.1.0"
-question = "0.2.2"
-lazy_static = "1.5.0"
+ssh-key = { version = "0.6.7", default-features = false, features = ["alloc", "ecdsa"] }
+sha2 = "0.10"
+base64 = "0.22"
+crossterm = "0.29"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm_0_29"] }
+tempfile = "3"
+zeroize = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
